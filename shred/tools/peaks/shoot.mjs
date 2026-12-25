@@ -1,0 +1,8 @@
+// node tools/peaks/shoot.mjs out '<json views>' [WxH] : photograph peaks (see tools/demo-peaks.ts), one jpg per view
+import { build } from 'esbuild'; import { chromium } from 'playwright-core'; import { writeFileSync } from 'node:fs'; import { execSync } from 'node:child_process';
+const [out, cfg, size = '1280x720'] = process.argv.slice(2), [w, h] = size.split('x').map(Number), n = JSON.parse(cfg).length;
+const r = await build({ entryPoints: ['tools/demo-peaks.ts'], bundle: true, write: false, format: 'iife', target: 'es2022', loader: { '.glb': 'binary' }, logLevel: 'error' });
+const b = await chromium.launch({ executablePath: execSync('ls -d /opt/pw-browsers/chromium-*/chrome-linux*/chrome').toString().split('\n')[0], args: ['--no-sandbox', '--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'] });
+const p = await b.newPage({ viewport: { width: w, height: h } }); p.on('console', m => console.log(m.type() === 'log' ? '  ' : '!!', m.text().slice(0, 900))); p.on('pageerror', e => console.log('PAGE', String(e.stack || e).slice(0, 900)));
+await p.route('http://x.test/', q => q.fulfill({ contentType: 'text/html', body: '<!doctype html><style>html,body{margin:0;overflow:hidden}</style><body></body>' })); await p.goto('http://x.test/'); await p.addScriptTag({ content: `window.__cfg=${cfg};` }); await p.addScriptTag({ content: r.outputFiles[0].text });
+for (let i = 0; i < n; i++) { const t = Date.now(); await p.evaluate(i => window.__shot(i), i); const d = await p.evaluate(() => document.querySelector('canvas').toDataURL('image/jpeg', 0.9)); writeFileSync(`${out}-${i}.jpg`, Buffer.from(d.split(',')[1], 'base64')); console.log('shot', i, Date.now() - t, 'ms'); } await b.close();

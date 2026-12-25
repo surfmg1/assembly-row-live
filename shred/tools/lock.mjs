@@ -1,0 +1,3 @@
+// At most two browsers at once on this small machine. Import and await lock() before launching one.
+import { mkdirSync, rmdirSync, statSync, utimesSync } from 'node:fs';
+export async function lock(n = 2) { for (;;) { for (let i = 0; i < n; i++) { const d = `/tmp/shred-shot-${i}.lock`; try { mkdirSync(d); const t = setInterval(() => { try { utimesSync(d, new Date(), new Date()); } catch {} }, 4000); t.unref(); const free = () => { try { rmdirSync(d); } catch {} }; process.on('exit', free); process.on('SIGTERM', () => process.exit(1)); process.on('SIGINT', () => process.exit(1)); return; } catch { try { if (Date.now() - statSync(d).mtimeMs > 20000) rmdirSync(d); } catch {} } } await new Promise(r => setTimeout(r, 400 + Math.random() * 300)); } }

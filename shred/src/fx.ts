@@ -28,6 +28,7 @@ export class Powder {
     const i = this.i; this.i = (i + 1) % this.n; const k = i * 3, c = col || this.tint; this.p[k] = x; this.p[k + 1] = y; this.p[k + 2] = z; this.v[k] = vx; this.v[k + 1] = vy; this.v[k + 2] = vz; this.c[i * 4] = c.r; this.c[i * 4 + 1] = c.g; this.c[i * 4 + 2] = c.b; this.c[i * 4 + 3] = glow ? -alpha : alpha; this.l[i * 2] = 1; this.l[i * 2 + 1] = size; this.life[i] = life; this.grav[i] = grav;
   }
   burst(x: number, y: number, z: number, n: number, sp: number, size = 0.35, col?: THREE.Color, glow = false) { for (let i = 0; i < n; i++) { const a = Math.random() * 6.283, s = sp * (0.3 + Math.random()); this.emit(x + Math.cos(a) * 0.3, y + 0.05, z + Math.sin(a) * 0.3, Math.cos(a) * s, sp * (0.3 + Math.random() * 0.8), Math.sin(a) * s, size * (0.4 + Math.random()), 0.5 + Math.random() * 0.7, 0.45, col, glow); } }
+  clear() { for (let i = 0; i < this.n; i++) this.l[i * 2] = 0; }
   update(dt: number, px: number) {
     const g = this.points.geometry; for (let i = 0; i < this.n; i++) { const o = i * 2; if (this.l[o] <= 0) continue; this.l[o] -= dt / this.life[i]; const k = i * 3, d = Math.exp(-dt * 2.2); this.v[k] *= d; this.v[k + 2] *= d; this.v[k + 1] = this.v[k + 1] * Math.exp(-dt * 1.2) - this.grav[i] * dt; this.p[k] += this.v[k] * dt; this.p[k + 1] += this.v[k + 1] * dt; this.p[k + 2] += this.v[k + 2] * dt; if (this.l[o] <= 0) this.p[k + 1] = -9999; }
     for (const k in g.attributes) (g.attributes[k] as THREE.BufferAttribute).needsUpdate = true; this.m.uniforms.px.value = px;

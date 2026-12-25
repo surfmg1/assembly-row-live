@@ -1,5 +1,5 @@
 import { build } from 'esbuild'; import { fontCss } from './fonts.mjs'; import { writeFileSync, mkdirSync } from 'node:fs';
-const r = await build({ entryPoints: ['src/main.ts'], bundle: true, write: false, minify: true, format: 'iife', target: 'es2022', legalComments: 'none', charset: 'utf8', loader: { '.glb': 'binary' }, logLevel: 'warning' });
+const r = await build({ entryPoints: ['src/main.ts'], bundle: true, write: false, minify: true, format: 'iife', target: 'es2022', legalComments: 'none', charset: 'utf8', loader: { '.glb': 'binary', '.bin': 'binary' }, logLevel: 'warning' });
 const js = r.outputFiles[0].text.replace(/<\/script/gi, '<\\/script').replace(/<!--/g, '<\\!--');
 const html = `<!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover"><title>Assembly Row Shred</title>

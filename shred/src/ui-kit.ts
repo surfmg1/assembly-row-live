@@ -11,6 +11,8 @@ export interface Ctx {
   stage(view: View, look: Look | null): void;
   go(tab: Tab, focus?: boolean): void;
   openPack(id: string): void;
+  /** One line at the top of the screen for a few seconds. */
+  notice(text: string): void;
 }
 /** One tab: `body` is the enamel board, `dock` the paper ticket beside the rider, `hero` anything shown on the stage itself. */
 export interface Page { body: HTMLElement; dock?: HTMLElement; hero?: HTMLElement; show?(): void; hide?(): void; refresh?(): void; tick?(): void }

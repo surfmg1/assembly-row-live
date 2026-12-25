@@ -1,5 +1,6 @@
 // Look: black enamel station signs with an orange line band, white lift-ticket paper, parking-ban flyers. Orange always means "go".
-export default /* css */`
+import more from './ui-more.css';
+const base = /* css */`
 /* Without the web font: whatever bold face the device has, scaled to the same width so nothing overflows. */
 @font-face{font-family:"Shred Narrow";src:local("Arial Narrow Bold"),local("ArialNarrow-Bold"),local("AvenirNextCondensed-Heavy"),local("AvenirNextCondensed-Bold"),local("Roboto Condensed Bold"),local("RobotoCondensed-Bold");size-adjust:80%}
 @font-face{font-family:"Shred Wide";src:local("Arial Bold"),local("Arial-BoldMT"),local("HelveticaNeue-Bold"),local("Helvetica Neue Bold"),local("Roboto Bold"),local("Roboto-Bold"),local("Liberation Sans Bold"),local("DejaVu Sans Bold");size-adjust:64%}
@@ -23,19 +24,16 @@ position:fixed;inset:0;z-index:10;overflow:hidden;pointer-events:none;color:var(
 .newdot{position:absolute;top:7px;right:3px;width:9px;height:9px;border-radius:50%;background:var(--red);box-shadow:0 0 0 2px var(--orange)}
 
 /* ------------------------------------------------ menu frame */
-.menu{position:absolute;inset:0;display:grid;padding:calc(var(--pad) + var(--st)) calc(var(--pad) + var(--sr)) calc(var(--pad) + var(--sb)) calc(var(--pad) + var(--sl));grid-template-columns:var(--pw,440px) minmax(0,1fr);grid-template-rows:auto auto minmax(0,1fr) auto;column-gap:24px;pointer-events:none}
+.menu{position:absolute;inset:0;display:grid;padding:calc(var(--pad) + var(--st)) calc(var(--pad) + var(--sr)) calc(var(--pad) + var(--sb)) calc(var(--pad) + var(--sl));grid-template-columns:var(--pw,440px) minmax(0,1fr);grid-template-rows:auto auto minmax(0,1fr) auto auto;column-gap:24px;pointer-events:none}
 .menu>*{pointer-events:auto}
 .menu[data-tab=locker],.menu[data-tab=packs],.menu[data-tab=music]{--pw:clamp(500px,46vw,660px)}
-.menu[data-tab=settings]{--pw:clamp(480px,48vw,620px)}
-.nav{grid-area:1/1;display:flex;background:var(--orange);color:var(--ink);border-radius:5px 5px 0 0;padding:6px 6px 0;overflow-x:auto;scrollbar-width:none}
+.nav{display:flex;background:var(--orange);color:var(--ink);border-radius:5px 5px 0 0;padding:6px 6px 0;overflow-x:auto;scrollbar-width:none}
 .nav::-webkit-scrollbar{display:none}
 .nav button{position:relative;flex:1 1 auto;min-width:44px;height:46px;padding:3px 10px 0;font:900 23px/1 var(--dis);border-radius:4px 4px 0 0;white-space:nowrap}
 .nav button[aria-selected=true]{background:var(--enamel);color:var(--snow)}
 .by-key .nav button:focus{outline-offset:-4px;box-shadow:none;outline-color:var(--ink)}
 .by-key .nav button[aria-selected=true]:focus{outline-color:#fff}
 .menu .pg{grid-area:2/1/5/2;background:var(--enamel);border-radius:0 0 5px 5px;padding:20px 22px 22px;overflow:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#59636d transparent;min-height:0}
-.menu[data-tab=ride] .pg{grid-row:3/5}
-.menu .mark{grid-area:2/1;width:auto;background:var(--enamel);padding:20px 22px 4px}
 .menu:not([data-tab=ride]) .mark{display:none}
 .stage{grid-area:2/2/4/3;pointer-events:none!important;position:relative;min-height:0}
 .purse{grid-area:1/2;justify-self:end;align-self:start;display:flex;align-items:center;gap:7px;height:46px;padding:2px 16px 0 12px;background:var(--enamel);border-radius:5px;font:900 28px/1 var(--dis);pointer-events:none!important}
@@ -53,19 +51,7 @@ position:fixed;inset:0;z-index:10;overflow:hidden;pointer-events:none;color:var(
 .mk-line{position:absolute;left:-1%;top:calc(39*var(--m));width:104%;height:calc(9*var(--m));background:var(--orange);transform-origin:0 0;transform:rotate(9.6deg)}
 .mk-line::after{content:"";position:absolute;right:calc(-9*var(--m));top:50%;width:calc(21*var(--m));height:calc(21*var(--m));margin-top:calc(-10.5*var(--m));border-radius:50%;background:#fff;border:calc(5*var(--m)) solid var(--ink);box-shadow:0 0 0 calc(3*var(--m)) #fff}
 
-/* ------------------------------------------------ line map */
-.pg-ride{display:flex;flex-direction:column;justify-content:space-between;gap:14px}
-.map{--rh:56px;--sx:26px;position:relative;margin-left:4px}
-.map-line{position:absolute;left:14px;top:calc(var(--rh)/2);width:calc(var(--sx)*4);height:calc(var(--rh)*4);overflow:visible;pointer-events:none}
-.ml{fill:none;stroke:var(--orange);stroke-width:11;vector-effect:non-scaling-stroke;stroke-linejoin:round}
-.ml.dash{stroke-dasharray:9 6}
-.stn{position:relative;display:flex!important;align-items:center;width:calc(100% - var(--i)*var(--sx));height:var(--rh);margin-left:calc(var(--i)*var(--sx));text-align:left}
-.st-dot{position:relative;width:20px;height:20px;margin:0 14px 0 4px;border-radius:50%;background:#fff;border:4px solid var(--ink);flex:none}
-.st-name{font:700 29px/1 var(--dis);padding:9px 12px 6px;border-radius:3px;white-space:nowrap}
-.st-medal{margin-left:auto;padding-right:2px}
-.stn:hover .st-name{background:var(--enamel2)}
-.stn[aria-checked=true] .st-dot{box-shadow:0 0 0 4px #fff;background:var(--orange)}
-.stn[aria-checked=true] .st-name{background:var(--snow);color:var(--ink);font-weight:900;font-size:33px}
+/* ------------------------------------------------ choices */
 .chs{display:flex;gap:2px;background:#0b0d0f;border-radius:4px;padding:3px}
 .ch{flex:1;min-height:44px;padding:3px 8px 0!important;border-radius:3px;font:700 20px/1 var(--dis)!important;color:var(--dim)!important;white-space:nowrap}
 .ch[aria-checked=true]{background:var(--snow)!important;color:var(--ink)!important}
@@ -310,21 +296,18 @@ position:fixed;inset:0;z-index:10;overflow:hidden;pointer-events:none;color:var(
 .rs-act{grid-area:2/2;justify-self:end;display:flex;gap:10px;align-items:stretch}.rs-act .btn{min-height:76px;flex-direction:column;gap:3px}.rs-act .btn span{font:700 18px/1 var(--dis)}.rs-act .huge{padding-inline:46px!important;font-size:58px!important}
 .loading{position:absolute;inset:0;background:#10151c linear-gradient(168deg,#1b2c46 0,#10151c 58%);display:grid;place-items:center;pointer-events:auto}.ld-in{width:min(540px,calc(100vw - 64px))}.ld-in .mark{--m:min(1.5px,.24vw)}.ld-in .hl-track{margin-top:52px}.ld-in p{margin-top:24px;font-weight:600}
 
-/* ------------------------------------------------ short desktop */
-@media (min-width:900px) and (max-height:700px){.menu .mark{padding-top:14px;--m:.8px}.map{--rh:50px}}
 /* ------------------------------------------------ phone, portrait: stage on top, sheet below, tabs under the thumb */
-@media (max-width:820px) and (orientation:portrait){
+@media (max-aspect-ratio:4/5){
 .asu{--pad:0px}
 .menu{grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr) auto auto auto;padding:var(--st) 0 0;--sh:46vh}
-.nav{grid-area:5/1;border-radius:0;padding:0 calc(4px + var(--sr)) var(--sb) calc(4px + var(--sl))}.nav button{height:54px;padding:3px 5px 0;border-radius:0;font-size:21px}
-.menu .mark,.purse{grid-area:1/1}.menu .mark{--m:.63px;background:none;padding:14px 0 0 16px;justify-self:start;filter:drop-shadow(0 2px 8px rgba(0,0,0,.6));pointer-events:none}
+.nav{border-radius:0;padding:0 calc(4px + var(--sr)) var(--sb) calc(4px + var(--sl))}.nav button{height:54px;padding:3px 5px 0;border-radius:0;font-size:21px}
+.purse{grid-area:1/1}
 .purse{margin:12px 12px 0 0;height:42px;font-size:25px}
 .stage{grid-area:2/1}
-.menu .pg,.menu[data-tab=ride] .pg{grid-area:3/1;border-radius:0;padding:14px 16px;max-height:var(--sh)}
+.menu .pg{grid-area:3/1;border-radius:0;padding:14px 16px;max-height:var(--sh)}
 .menu .tk{grid-area:4/1;width:100%;justify-self:stretch;filter:none;background:var(--enamel);padding:0 10px 10px}
 .menu[data-tab=missions],.menu[data-tab=settings]{--sh:62vh}
 .menu[data-tab=missions] .pg,.menu[data-tab=settings] .pg{grid-row:3/5}
-.pg-ride{gap:8px}.menu[data-tab=ride] .pg{padding:8px 14px 10px;max-height:none}.map{--rh:44px;--sx:17px}.st-name{font-size:26px;padding:7px 10px 4px}.stn[aria-checked=true] .st-name{font-size:28px}
 .tk-main{padding:12px 13px 9px}.tk p{font-size:14px}.tk-stub{width:112px}.tk-ride .tk-stub{width:122px}.tk-ride .tk-stub b{font-size:60px}.tk h2{font-size:29px}.aims{gap:4px 10px;font-size:19px;margin-top:8px}
 .tk-gear .bio{display:none}
 .menu .pg-lock{display:flex;flex-direction:column;padding:0}.rail{flex-direction:row;padding:0 8px;border-radius:0;flex:none}.rail button{padding:4px 12px 0;font-size:22px}.rail .newdot{top:9px;right:4px;margin:0}
@@ -356,9 +339,7 @@ position:fixed;inset:0;z-index:10;overflow:hidden;pointer-events:none;color:var(
 .asu{--pad:10px}.menu{--pw:352px;column-gap:14px}
 .menu[data-tab=locker],.menu[data-tab=packs],.menu[data-tab=music],.menu[data-tab=missions],.menu[data-tab=settings]{--pw:clamp(400px,52vw,470px)}
 .nav{padding:4px 4px 0}.nav button{height:44px;padding:3px 7px 0;font-size:20px}
-.menu .mark{grid-area:1/2/3/3;background:none;padding:0 0 0 6px;--m:.56px;justify-self:start;align-self:start;filter:drop-shadow(0 2px 8px rgba(0,0,0,.6))}
-.menu .pg,.menu[data-tab=ride] .pg{grid-row:2/5;padding:12px 14px}.menu[data-tab=ride] .pg{padding:4px 12px 10px;gap:4px}
-.map{--rh:44px;--sx:16px}.st-name{font-size:25px;padding:7px 10px 4px}.stn[aria-checked=true] .st-name{font-size:27px}
+.menu .pg{grid-row:2/5;padding:12px 14px}
 .purse{height:40px;font-size:24px}
 .menu .tk{width:100%}.tk h2{font-size:27px}.tk-main{padding:11px 13px 8px}.tk p{font-size:14px;line-height:1.25}.tk-stub{width:104px}.tk-ride .tk-stub{width:116px}.tk-ride .tk-stub b{font-size:56px}.tk-stub b{font-size:27px}
 .aims{gap:3px 10px;font-size:18px;margin-top:6px}.tk-gear .bio{display:none}.tk-tags{margin-bottom:4px}
@@ -385,3 +366,6 @@ position:fixed;inset:0;z-index:10;overflow:hidden;pointer-events:none;color:var(
 }
 @media (prefers-reduced-motion:reduce){.asu *,.asu *::before,.asu *::after{animation:none!important;transition-duration:.01ms!important}}
 `;
+/** Every px below is a unit that grows with the window, so the whole interface reads the same on a laptop, a 4K monitor and from the couch. Phones stay at 1. */
+const unit = `.asu{--u:clamp(1px,min(.1389vh,.0893vw),6px)}@media (max-aspect-ratio:4/5){.asu{--u:clamp(1px,.245vw,4px)}}`;
+export const sheet = () => unit + (base + more).replace(/@media[^{]*\{|(-?(?:\d*\.)?\d+)px/g, (m, n?: string) => n ? `calc(${n}*var(--u))` : m);

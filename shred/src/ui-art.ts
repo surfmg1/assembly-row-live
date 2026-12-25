@@ -8,7 +8,7 @@ import { h, rawSvg } from './ui-dom';
 export const DISPLAY = '"Sofia Sans Extra Condensed","Shred Narrow","Shred Wide",sans-serif';
 
 // ---------------------------------------------------------------- thumbnails, painted when first seen and kept
-const SIZE = 192, cache = new Map<string, HTMLCanvasElement>(), waiting = new Map<Element, () => void>();
+const SIZE = typeof innerHeight === 'number' && Math.min(innerWidth, innerHeight) * Math.min(2, devicePixelRatio || 1) > 1000 ? 288 : 192, cache = new Map<string, HTMLCanvasElement>(), waiting = new Map<Element, () => void>();
 let queue: (() => void)[] = [], busy = false;
 const pump = () => { const t = performance.now(); while (queue.length && performance.now() - t < 7) queue.shift()!(); if (queue.length) requestAnimationFrame(pump); else busy = false; };
 const later = (f: () => void) => { queue.push(f); if (!busy) { busy = true; requestAnimationFrame(pump); } };

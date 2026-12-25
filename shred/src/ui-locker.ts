@@ -10,7 +10,7 @@ const SPOTS = ['Nose', 'Front foot', 'Back foot', 'Tail'];
 const bySlot = new Map<Slot, Item[]>();
 for (const s of SLOTS) bySlot.set(s.slot, CATALOG.filter(i => i.slot === s.slot).sort((a, b) => RARITIES.indexOf(a.rarity) - RARITIES.indexOf(b.rarity)));
 
-export function lockerPage(c: Ctx): Page & { slot(s: Slot): void } {
+export function lockerPage(c: Ctx): Page & { slot(s: Slot): void; nextSlot(): void; preview(): void } {
   const { host } = c, eco = host.economy; let slot: Slot = 'character', picked: string | null = null, spot = 0;
   const rail = h('div', { class: 'rail', role: 'tablist', 'aria-label': 'Gear' }), head = h('div', { class: 'lk-head' }), spots = h('div', { class: 'spots', role: 'radiogroup', 'aria-label': 'Sticker spot' }), grid = h('div', { class: 'grid' });
   const railBtns = SLOTS.map(s => { const dot = h('i', { class: 'newdot', hidden: true }), b = h('button', { type: 'button', role: 'tab', onclick: () => { host.sfx('click'); open(s.slot); } }, s.name, dot); rail.append(b); return { s, b, dot }; });
@@ -56,14 +56,19 @@ export function lockerPage(c: Ctx): Page & { slot(s: Slot): void } {
   }
   function detail() {
     const id = picked ?? wornId(), it = id ? getItem(id) : undefined;
-    if (!it) { fill(t.main, h('h2', null, SPOTS[spot]), h('p', null, 'Nothing here yet. Tap a sticker to put it on this part of the board.')); t.el.classList.add('nostub'); return; }
+    if (!it) { fill(t.main, h('h2', null, SPOTS[spot]), h('p', null, 'Nothing here yet. Pick a sticker to put it on this part of the board.')); t.el.classList.add('nostub'); return; }
     const own = eco.owns(it.id), bio = it.visual.kind === 'character' ? (it.visual as CharacterVisual).bio : '';
     t.el.classList.remove('nostub'); fill(t.main, h('div', { class: 'tk-tags' }, rarityTag(it.rarity)), h('h2', null, it.name), it.blurb ? h('p', null, it.blurb) : null, bio ? h('p', { class: 'bio' }, bio) : null);
     if (own && slot === 'sticker') { fill(t.stub, h('b', null, 'Peel off')); t.stub.disabled = false; act = () => tap(it); }
+    else if (own && picked) { fill(t.stub, h('b', null, 'Wear it')); t.stub.disabled = false; act = () => tap(it); }
     else if (own) { fill(t.stub, icon('check'), h('b', null, 'On')); t.stub.disabled = true; }
     else { fill(t.stub, h('b', null, 'Find in packs')); t.stub.disabled = false; act = () => { host.sfx('click'); c.go('packs'); }; }
   }
   build();
-  return { body: h('div', { class: 'pg pg-lock' }, rail, h('div', { class: 'lk-main' }, head, spots, grid)), dock: t.el, slot: open, refresh() { for (const x of tiles) if (eco.owns(x.it.id) !== x.own) { freshSlot = null; break; } sync(); },
+  return { body: h('div', { class: 'pg pg-lock' }, rail, h('div', { class: 'lk-main' }, head, spots, grid)), dock: t.el, slot: open,
+    nextSlot() { host.sfx('click'); open(SLOTS[(SLOTS.findIndex(s => s.slot === slot) + 1) % SLOTS.length].slot); tiles[0]?.el.focus({ preventScroll: true }); },
+    /** Hold the focused item up to the rider without wearing it. */
+    preview() { const x = tiles.find(q => q.el === document.activeElement); if (!x) return; host.sfx('hover'); picked = picked === x.it.id ? null : x.it.id; c.stage(view(), picked ? trial(picked) : null); sync(); },
+    refresh() { for (const x of tiles) if (eco.owns(x.it.id) !== x.own) { freshSlot = null; break; } sync(); },
     show() { picked = null; freshSlot = null; sync(); c.stage(view(), null); }, hide() { picked = null; } };
 }

@@ -34,6 +34,7 @@ const ICONS = {
   skip: '<path d="M5 5v14l9.5-7zM16 5h3v14h-3z" fill="currentColor"/>',
   lock: '<path d="M6 10.5h12V20H6z" fill="currentColor"/><path d="M8.5 11V8a3.5 3.5 0 0 1 7 0v3" fill="none" stroke="currentColor" stroke-width="2.2"/>',
   check: '<path d="M5 12.500l4.5 4.500L19 7.5" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="square"/>',
+  flag: '<path d="M6 21.500V3.500h13l-3.500 4.500 3.500 4.500H6" fill="none" stroke="currentColor" stroke-width="2.600" stroke-linejoin="round" stroke-linecap="round"/>',
   shuffle: '<path d="M3 7h4l9 10h4M3 17h4l2.5-2.800M13 9.600L16 7h4M18 4l3 3-3 3M18 14l3 3-3 3" fill="none" stroke="currentColor" stroke-width="2"/>',
   back: '<path d="M14.5 5L7.5 12l7 7" fill="none" stroke="currentColor" stroke-width="2.6"/>',
   buds: '<path d="M7.2 4.200a3.2 3.2 0 1 0 1.9 5.800v3.200M16.8 4.200a3.2 3.2 0 1 1-1.9 5.800v3.2" fill="currentColor"/><path d="M8.1 12v3.600c0 3.2 3.9 1.8 3.9 5.4 0-3.6 3.9-2.2 3.9-5.400V12" fill="none" stroke="currentColor" stroke-width="1.7"/>',
