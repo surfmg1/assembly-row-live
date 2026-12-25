@@ -1,0 +1,3 @@
+import * as THREE from 'three'; export const riderReady = Promise.resolve();
+export const createRider = () => { const g = new THREE.Group(); const a = new THREE.Mesh(new THREE.CapsuleGeometry(0.25, 1.1), new THREE.MeshStandardMaterial({ color: 0xe06020 })); a.position.y = 0.95; const b = new THREE.Mesh(new THREE.BoxGeometry(0.27, 0.04, 1.56), new THREE.MeshStandardMaterial({ color: 0x20c0b0 })); g.add(a, b); return { object: g, setLook() {}, update() {}, hands() {} }; };
+export const createPed = (_: number) => { const g = new THREE.Group(); const a = new THREE.Mesh(new THREE.CapsuleGeometry(0.25, 1.1), new THREE.MeshStandardMaterial({ color: 0x4060a0 })); a.position.y = 0.8; g.add(a); return { object: g, update() {} }; };

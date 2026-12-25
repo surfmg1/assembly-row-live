@@ -1,5 +1,7 @@
 # Assembly Row: Live
 
+**New:** [Assembly Row Shred](shred/README.md), a separate snowboarding game, built at `docs/shred/index.html`.
+
 A browser game set in a playable reconstruction of Assembly Row, Somerville. The default build is a hand-laid, stylized Assembly Row with four seasons and four kinds of weather. Skate, run, cart and kayak around it; in the snow, grab a bungee behind a friend's pickup and snowboard the loop, or drive a plow; in the warm months, drive a ride-on mower. Add `#lab` to the address for the Milestone 1 grey test room.
 
 Start with `PLAN.md`.

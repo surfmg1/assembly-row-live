@@ -1,0 +1,1 @@
+export const createAudio = () => ({ unlock() {}, volumes() {}, play() {}, stop() {}, next: (i: string[]) => i[0] || 't_drift', current: null, sfx() {}, ride() {}, plow() {}, beat: () => 0, energy: () => 0 });
